@@ -1,4 +1,11 @@
-# Godot 4+ specific ignores
+# Godot 4+
 .godot/
 /android/
-/n*.avi/n
+
+# Builds (o executável e o instalador vão para as Releases do GitHub)
+*.exe
+*.pck
+*.tpz
+
+# Python
+__pycache__/
