@@ -1,23 +1,89 @@
-# Terminal Invasion (Godot 4.8)
+<p align="center">
+  <img src="icon.png" width="96" alt="ícone do Terminal Invasion">
+</p>
 
-Roguelike deckbuilder / puzzle, estilo Lo-Fi Cyberpunk, feito a partir do GDD.
+<h1 align="center">Terminal Invasion</h1>
+
+<p align="center">
+  <b>Roguelike deckbuilder lo-fi cyberpunk.</b><br>
+  Monte a fila de Scripts, respeite a RAM e derrube 10 firewalls corporativos antes de ser rastreado.
+</p>
+
+<p align="center">
+  <a href="https://github.com/DaaaniBoy/Terminal-Invasion/releases/latest"><b>⬇ Baixar para Windows</b></a>
+  &nbsp;·&nbsp; Godot 4.8 &nbsp;·&nbsp; Português / English
+</p>
+
+![Tela de título](docs/screenshots/titulo.png)
+
+## Como se joga
+Cada nó é um firewall com uma **Integridade** para zerar. Você coloca Scripts da mão na
+**fila de execução**, que roda da esquerda para a direita: **Injetores** somam Dados,
+**Otimizadores** multiplicam o Clock Rate e **Operadores** mexem na ordem.
+A pontuação de cada Upload é **Dados × Clock Rate**, e a soma da RAM da fila não pode
+passar do seu limite.
+
+![Execução de um upload no Nó 06, contra o boss Trava de Clock](docs/screenshots/no.png)
+
+Entre os nós, gaste Tokens na **Dark Web**: Scripts novos para o deck, Hardware com efeitos
+permanentes e expansões de RAM. Vencer com Uploads sobrando e guardar Tokens rende mais.
+
+![Dark Web](docs/screenshots/loja.png)
+
+São 10 nós, com 4 bosses que mudam as regras (RAM extra na primeira carta, Clock travado,
+um Upload a menos e o Protocolo Zero-Day no final). No fim da run, vitória ou derrota,
+você vê o relatório da invasão, o deck final e a sua classificação.
+
+| Vitória | Derrota |
+|---|---|
+| ![Tela de vitória: Acesso Root](docs/screenshots/vitoria.png) | ![Tela de derrota: Rastreado](docs/screenshots/derrota.png) |
+
+## Idiomas e opções
+Jogue em português ou inglês. Pela engrenagem do título (ou ESC → Opções) você escolhe
+idioma, janela ou tela cheia, resolução, filtro CRT e som.
+
+| Opções | Em inglês |
+|---|---|
+| ![Menu de opções](docs/screenshots/opcoes.png) | ![Nó em inglês](docs/screenshots/en.png) |
+
+## Instalar
+1. Baixe `TerminalInvasion-Setup-x.y.z.exe` na [página de releases](https://github.com/DaaaniBoy/Terminal-Invasion/releases/latest).
+2. Execute e siga o assistente (não precisa de administrador). Windows 10/11, 64 bits.
+
+O instalador não tem assinatura digital: se aparecer "O Windows protegeu o computador",
+clique em **Mais informações → Executar assim mesmo**.
+
+## Controles
+| Ação | Tecla |
+|---|---|
+| Enfileirar / devolver Script | clique na mão / na fila |
+| Reordenar a fila | arrastar |
+| Upload | ESPAÇO |
+| Descartar | D |
+| Ordenar mão | S |
+| Pausa (continuar, opções, reiniciar, menu) | ESC |
+| Tela cheia | F11 |
+| Filtro CRT | F2 |
+| Mudo | M |
+
+---
+
+# Para desenvolvedores
 
 ## Rodar
 - Abra o Godot 4.8 -> Importar -> selecione `project.godot` -> F5.
 - Ou pelo terminal: `godot --path .`
-
-## Controles
-Clique nos scripts da mão para enfileirar; clique na fila para devolver; arraste na fila para reordenar.
-ESC = menu de pausa (Continuar / Reiniciar / Menu), ESPAÇO = Upload, D = Descartar, S = Ordenar mão, F11 = tela cheia, F2 = filtro CRT, M = mudo.
 
 ## Estrutura
 - `scripts/balance.gd`  - todos os números de design (cartas, hardware, fases, economia, bosses)
 - `scripts/scorer.gd`   - execução esquerda->direita, Dados x Clock Rate
 - `scripts/game.gd`     - estado da run (autoload `Game`)
 - `scripts/sfx.gd`      - sons procedurais (autoload `Sfx`)
+- `scripts/settings.gd` - opções salvas (autoload `Settings`); `scripts/l.gd` + `scripts/i18n.gd` - traduções
 - `scripts/ui/*`        - telas (Título, Nó, Dark Web, Fim de run: vitória/derrota) e arte geométrica desenhada em código
 - `shaders/crt.gdshader`- filtro CRT (scanlines, vinheta, aberração)
-- `tests/` - testes: `godot --headless --path . -s tests/test_scorer.gd`, `godot --headless --path . res://tests/test_help_overlay.tscn`, `godot --headless --path . res://tests/test_pause_menu.tscn`, `godot --headless --path . res://tests/test_victory.tscn` (vitória e derrota)
+- `docs/screenshots/` - imagens deste README
+- `tests/` - testes: `godot --headless --path . -s tests/test_scorer.gd`, `godot --headless --path . res://tests/test_help_overlay.tscn`, `godot --headless --path . res://tests/test_pause_menu.tscn`, `godot --headless --path . res://tests/test_victory.tscn` (vitória e derrota), `godot --headless --path . res://tests/test_i18n.tscn` (traduções)
 
 ## Balanceamento (v0.2) e diferenças do GDD
 Medido com o bot de teste em 96 runs: **51% de vitórias**, mortes espalhadas (Boss Final 28%, Boss 2 7%),
