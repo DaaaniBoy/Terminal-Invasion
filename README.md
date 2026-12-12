@@ -112,7 +112,7 @@ O bot joga uma run inteira pela interface (clica nas cartas, faz Upload/Descarte
 - `--seed=N` run reproduzível, `--speed=X` velocidade, `--shots=pasta` salva capturas de cada nó/loja/fim, `--quit` fecha ao terminar.
 - `--boost=N` MODO TESTE: +N Tokens a cada Dark Web (marcado na tela). Não é mais necessário para vencer.
 
-## Idiomas e opções
+## Traduções e configurações (técnico)
 - Português e inglês. Os textos ficam no código em português e passam por `L.t()` (`scripts/l.gd`);
   as traduções estão em `scripts/i18n.gd` (chave = texto em português). Na primeira execução o idioma
   segue o do Windows.
